@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Figtree:wght@300;400;500&display=swap');
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -11,20 +13,20 @@ body {
 }
 
 :root {
-  --bg: #0a0807;
-  --surface: rgba(255,245,235,0.05);
-  --border: rgba(255,240,220,0.11);
-  --border-focus: rgba(255,240,220,0.30);
-  --text-primary: #f5efe8;
-  --text-secondary: rgba(245,239,232,0.60);
-  --text-muted: rgba(245,239,232,0.40);
-  --btn-bg: #f0e8dc;
-  --btn-text: #0a0807;
-  --accent: rgba(245,239,232,0.08);
-  --heart: rgb(255, 4, 4);
-  --success: #8ecfaa;
-  --error: #d4847a;
-}
+    --bg:              #0a0807;          /* slightly warm black, not pure */
+    --surface:         rgba(255,245,235,0.05);  /* warm white tint, up from 0.03 */
+    --border:          rgba(255,240,220,0.11);  /* warmer, up from 0.07 */
+    --border-focus:    rgba(255,240,220,0.30);  /* cleaner focus ring */
+    --text-primary:    #f5efe8;          /* warm off-white, same family */
+    --text-secondary:  rgba(245,239,232,0.60);  /* up from 0.42 — readable body copy */
+    --text-muted:      rgba(245,239,232,0.40);  /* up from 0.22 — now visible against bg */
+    --btn-bg:          #f0e8dc;          /* slightly warmer cream */
+    --btn-text:        #0a0807;
+    --accent:          rgba(245,239,232,0.08);
+    --heart:           rgb(139, 47, 47);  /* hearts need to float, not disappear */
+    --success:         #8ecfaa;          /* slightly brighter sage */
+    --error:           #d4847a;          /* slightly brighter coral */
+  }
 
 .page-root {
   font-family: 'Figtree', sans-serif;
@@ -57,7 +59,7 @@ body {
   transform: translate(-50%, -60%);
   width: min(600px, 100vw);
   height: min(600px, 100vw);
-  background: radial-gradient(circle, rgba(200,180,160,0.04) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(200, 180, 160, 0.04) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -86,13 +88,35 @@ body {
 }
 
 @keyframes heartFall {
-  0% { transform: translateY(0) translateX(0px) rotate(-8deg); opacity: 0; }
-  5% { opacity: 1; }
-  25% { transform: translateY(27vh) translateX(36px) rotate(6deg); }
-  50% { transform: translateY(55vh) translateX(-14px) rotate(-6deg); }
-  75% { transform: translateY(80vh) translateX(40px) rotate(5deg); }
-  90% { opacity: 1; }
-  100% { transform: translateY(110vh) translateX(-20px) rotate(8deg); opacity: 0; }
+  0% {
+    transform: translateY(0) translateX(0px) rotate(-8deg);
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  25% {
+    transform: translateY(27vh) translateX(36px) rotate(6deg);
+  }
+
+  50% {
+    transform: translateY(55vh) translateX(-14px) rotate(-6deg);
+  }
+
+  75% {
+    transform: translateY(80vh) translateX(40px) rotate(5deg);
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(-20px) rotate(8deg);
+    opacity: 0;
+  }
 }
 
 .card {
@@ -105,8 +129,15 @@ body {
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .eyebrow {
@@ -156,7 +187,7 @@ body {
 .form {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 1rem;
 }
 
 .input {
@@ -180,10 +211,12 @@ body {
 
 .input:focus {
   border-color: var(--border-focus);
-  background: rgba(255,255,255,0.045);
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .btn {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   padding: 0.9rem 1rem;
   margin-top: 0.25rem;
@@ -198,6 +231,37 @@ body {
   border-radius: 8px;
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0) 70%,
+      transparent 100%);
+  animation: gleam 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gleam {
+  0% {
+    left: -100%;
+  }
+
+  40% {
+    left: 150%;
+  }
+
+  100% {
+    left: 150%;
+  }
 }
 
 .btn:hover:not(:disabled) {

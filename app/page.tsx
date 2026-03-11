@@ -4,6 +4,7 @@ import { joinWaitlist } from './actions'
 import './styles.css'
 import dynamic from "next/dynamic"
 
+// fix double render issue with ssr and client because of math for hearts
 const FallingHearts = dynamic(
   () => import("./components/FallingHearts"),
   { ssr: false }
@@ -35,7 +36,7 @@ export default function Home() {
         <FallingHearts />
 
         <div className="card">
-          <span className="eyebrow">Early Access</span>
+          <span className="eyebrow">- Early Access -</span>
 
           <h1 className="heading">
             HBI <em>Dating</em>
